@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast-Route Client 🗺️</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="sidebar">
+        <h2>Fast-Route API</h2>
+        <p class="instruction">Haz clic en el mapa para seleccionar el punto de inicio y de destino.</p>
+        
+        <div class="info-box">
+            <strong>Inicio:</strong> <span id="start-coord">No seleccionado</span><br><br>
+            <strong>Fin:</strong> <span id="end-coord">No seleccionado</span>
+        </div>
+
+        <div class="info-box">
+            <label for="algorithm">Algoritmo:</label>
+            <select id="algorithm" style="width: 100%; padding: 5px; margin-top: 5px; border-radius: 3px;">
+                <option value="dijkstra">Dijkstra (Costo real)</option>
+                <option value="astar">A* (A-Star Optimizado)</option>
+            </select>
+        </div>
+
+        <button class="btn btn-api" id="btn-route" disabled>Calcular Ruta 🚀</button>
+        <button class="btn" id="btn-clear">Limpiar Mapa 🧹</button>
+
+        <div id="result-box" class="info-box" style="display: none;">
+            <strong>Distancia total:</strong> <span id="distance-val">0</span> km
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
